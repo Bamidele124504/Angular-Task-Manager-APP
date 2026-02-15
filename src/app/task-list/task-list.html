@@ -1,0 +1,78 @@
+<h2>Task List</h2>
+<h2>Create Task</h2>
+
+<form (ngSubmit)="addTask()">
+
+  <input
+    type="text"
+    placeholder="Title"
+    [(ngModel)]="newTask.title"
+    name="title"
+  >
+
+  <br><br>
+
+  <input
+    type="text"
+    placeholder="Description"
+    [(ngModel)]="newTask.description"
+    name="description"
+  >
+
+  <br><br>
+
+  <select
+    [(ngModel)]="newTask.priority"
+    name="priority"
+  >
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+
+  <br><br>
+
+  <input
+    type="date"
+    [(ngModel)]="newTask.dueDate"
+    name="dueDate"
+  >
+
+  <br><br>
+
+  <button type="submit">Add Task</button>
+
+</form>
+
+<hr>
+
+<ul>
+
+    <li
+    *ngFor="let task of tasks"
+    [appHighlight]="task.priority"
+    [class.completed]="task.completed"
+  >
+  
+
+    <h3>
+      <a [routerLink]="['/tasks', task.id]">
+        {{ task.title |capitalize}}
+      </a>
+    </h3>
+
+    <p>{{ task.description |capitalize}}</p>
+
+    <small>Priority: {{ task.priority }}</small>
+    
+    <button class="complete-btn"(click)="toggleCompleted(task)">
+        {{ task.completed ? 'Undo' : 'Mark as Completed' }}
+      </button>
+      <button class="delete-btn" (click)="deleteTask(task.id)">
+        Delete
+      </button>
+      
+      
+  </li>
+
+</ul>
